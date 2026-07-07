@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Premium VIP</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 flex flex-col items-center justify-center min-h-screen text-white font-sans antialiased p-4">
+
+    <div id="halamanLogin" class="bg-slate-900 p-6 rounded-3xl shadow-2xl w-full max-w-xs border border-emerald-500/20 text-center">
+        <div class="w-16 h-16 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl border border-emerald-500/20">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-1">Akses VIP Terkunci</h3>
+        <p class="text-slate-400 text-xs mb-6">Silahkan masukkan Username & License Key resmi dari Admin Rasya.</p>
+        
+        <div class="space-y-3 mb-6 text-left">
+            <div>
+                <label class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block mb-1">Username</label>
+                <input id="loginUser" type="text" placeholder="Masukkan username" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm outline-none text-white focus:border-emerald-500 transition-all font-mono">
+            </div>
+            <div>
+                <label class="text-[10px] uppercase tracking-wider text-slate-400 font-bold block mb-1">License Key Premium</label>
+                <input id="loginKey" type="text" placeholder="RASYA-XXXX-XXXX" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm outline-none text-white focus:border-emerald-500 transition-all font-mono tracking-widest uppercase">
+            </div>
+            <p id="pesanError" class="text-red-400 text-xs hidden font-medium pt-1"><i class="fa-solid fa-circle-exclamation mr-1"></i> Akun/Key salah atau belum terdaftar!</p>
+            <p id="pesanExpired" class="text-amber-400 text-xs hidden font-medium pt-1"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Masa aktif akun lu udah habis, bro!</p>
+        </div>
+
+        <button onclick="prosesLoginVIP()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl transition-all text-sm shadow-lg shadow-emerald-500/10 cursor-pointer">Verifikasi Lisensi</button>
+        <a href="https://www.tiktok.com/@rasyakaramoy1" target="_blank" class="block text-[11px] text-slate-500 hover:text-slate-400 mt-4 transition-colors">Hubungi Admin untuk beli/perpanjang 🔗</a>
+    </div>
+
+    <div id="containerKalkulator" class="bg-slate-900 p-6 rounded-3xl shadow-2xl w-full max-w-xs border border-emerald-500/20 relative overflow-hidden min-h-[540px] flex flex-col justify-between hidden">
+        
+        <div>
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+                <div class="flex gap-4 text-sm font-semibold pl-2">
+                    <button id="tabCalc" onclick="pindahTab('calc')" class="text-emerald-400 border-b-2 border-emerald-400 pb-1 transition-all focus:outline-none cursor-pointer">Kalkulator</button>
+                    <button id="tabConv" onclick="pindahTab('conv')" class="text-slate-500 hover:text-slate-300 pb-1 transition-all focus:outline-none cursor-pointer">Konverter</button>
+                </div>
+                <div id="userBadge" class="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full text-[10px] font-bold text-emerald-400 tracking-wider uppercase">
+                    </div>
+            </div>
+
+            <div id="kontenKalkulator" class="flex flex-col">
+                <div class="bg-slate-950 p-4 rounded-2xl mb-4 text-right border border-slate-800/80 shadow-inner">
+                    <div id="proses" class="text-slate-600 text-xs h-5 overflow-hidden tracking-wide font-mono"></div>
+                    <div id="layar" class="text-3xl font-bold tracking-tight text-slate-100 truncate mt-1 font-mono">0</div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="aksiTombol(() => hapusSemua())" class="bg-slate-800 hover:bg-slate-700 font-bold p-3.5 rounded-xl text-red-400 transition-all active:scale-95 cursor-pointer">C</button>
+                    <button onclick="aksiTombol(() => inputTombol('/'))" class="bg-slate-800/40 hover:bg-slate-800 font-bold p-3.5 rounded-xl text-emerald-400 transition-all active:scale-95 cursor-pointer">/</button>
+                    <button onclick="aksiTombol(() => inputTombol('*'))" class="bg-slate-800/40 hover:bg-slate-800 font-bold p-3.5 rounded-xl text-emerald-400 transition-all active:scale-95 cursor-pointer">x</button>
+                    <button onclick="aksiTombol(() => hapusSatu())" class="bg-slate-800/40 hover:bg-slate-800 p-3.5 rounded-xl text-slate-400 transition-all active:scale-95 cursor-pointer"><i class="fa-solid fa-backspace"></i></button>
+
+                    <button onclick="aksiTombol(() => inputTombol('7'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">7</button>
+                    <button onclick="inputTombol('8')" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">8</button>
+                    <button onclick="aksiTombol(() => inputTombol('9'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">9</button>
+                    <button onclick="aksiTombol(() => inputTombol('-'))" class="bg-slate-800/40 hover:bg-slate-800 font-bold p-3.5 rounded-xl text-emerald-400 transition-all active:scale-95 cursor-pointer">-</button>
+
+                    <button onclick="aksiTombol(() => inputTombol('4'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">4</button>
+                    <button onclick="aksiTombol(() => inputTombol('5'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">5</button>
+                    <button onclick="aksiTombol(() => inputTombol('6'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">6</button>
+                    <button onclick="aksiTombol(() => inputTombol('+'))" class="bg-slate-800/40 hover:bg-slate-800 font-bold p-3.5 rounded-xl text-emerald-400 transition-all active:scale-95 cursor-pointer">+</button>
+
+                    <div class="grid grid-cols-3 col-span-3 gap-2">
+                        <button onclick="aksiTombol(() => inputTombol('1'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">1</button>
+                        <button onclick="aksiTombol(() => inputTombol('2'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">2</button>
+                        <button onclick="aksiTombol(() => inputTombol('3'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">3</button>
+                        <button onclick="aksiTombol(() => inputTombol('0'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl col-span-2 transition-all active:scale-95 text-left pl-6 cursor-pointer">0</button>
+                        <button onclick="aksiTombol(() => inputTombol('.'))" class="bg-slate-800 hover:bg-slate-700 font-medium p-3.5 rounded-xl transition-all active:scale-95 cursor-pointer">.</button>
+                    </div>
+
+                    <button onclick="aksiTombol(() => hitungJawabanAsli())" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold p-3.5 rounded-xl transition-all active:scale-95 flex items-center justify-center text-xl shadow-lg shadow-emerald-500/20 cursor-pointer">=</button>
+                </div>
+            </div>
+
+            <div id="kontenKonverter" class="hidden flex flex-col gap-4">
+                <div class="grid grid-cols-3 gap-y-4 gap-x-2 text-center text-slate-300">
+                    <div onclick="aksiTombol(() => bukaKonverterAsli('Mata Uang (USD ke IDR)', 16000, 'USD', 'IDR'))" class="flex flex-col items-center justify-center cursor-pointer group active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center mb-1 group-hover:bg-emerald-500/10 group-hover:text-emerald-400 border border-transparent group-hover:border-emerald-500/20 transition-all"><i class="fa-solid fa-coins text-sm"></i></div>
+                        <span class="text-[10px] font-medium tracking-tight">Mata uang</span>
+                    </div>
+                </div>
+
+                <div id="panelKonverter" class="bg-slate-950 p-4 rounded-2xl border border-slate-800 hidden flex flex-col gap-3">
+                    <p id="judulKonverter" class="text-xs font-bold text-emerald-400 tracking-wide uppercase"></p>
+                    <div class="flex items-center gap-2 bg-slate-900 px-3 py-2 rounded-xl border border-slate-800">
+                        <input id="inputSatu" type="number" oninput="aksiTombol(() => prosesKonversi())" placeholder="Masukkan angka" class="bg-transparent text-sm w-full outline-none text-white font-mono">
+                        <span id="unitSatu" class="text-xs text-slate-500 font-bold font-mono"></span>
+                    </div>
+                    <div class="flex items-center justify-between px-3 py-1">
+                        <i class="fa-solid fa-right-left text-slate-600 text-xs rotate-90"></i>
+                        <span id="hasilKonversi" class="text-sm font-bold text-white font-mono">0</span>
+                        <span id="unitDua" class="text-xs text-slate-500 font-bold font-mono"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-[10px] text-slate-600 mt-4 tracking-wider">PREMIUM WORKSPACE PRO v3.5</div>
+    </div>
+
+    <script>
+        let layar = document.getElementById('layar');
+        let proses = document.getElementById('proses');
+        let infoProses = '';
+        let rasioAktif = 1;
+        let userSesiAktif = null;
+
+        // FUNGSI CEK MASA AKTIF AKUN SETIAP KALI TOMBOL DIKLIK
+        function cekMasaAktifAkun() {
+            if (!userSesiAktif) return false;
+            
+            // Jika akun di-set permanen oleh admin
+            if (userSesiAktif.expiredAt === 'PERMANEN') return true;
+
+            let waktuSekarang = Date.now();
+            if (waktuSekarang > userSesiAktif.expiredAt) {
+                // Tendang paksa ke login karena waktu habis
+                alert("Masa aktif akun lu udah habis woii! Login ditolak.");
+                document.getElementById('containerKalkulator').classList.add('hidden');
+                document.getElementById('halamanLogin').classList.remove('hidden');
+                document.getElementById('pesanExpired').classList.remove('hidden');
+                document.getElementById('pesanError').classList.add('hidden');
+                userSesiAktif = null;
+                return false;
+            }
+            return true;
+        }
+
+        // Wrapper agar semua aksi tombol diproteksi cek masa aktif
+        function aksiTombol(callback) {
+            if (cekMasaAktifAkun()) {
+                callback();
+            }
+        }
+
+        function prosesLoginVIP() {
+            let userIn = document.getElementById('loginUser').value.trim();
+            let keyIn = document.getElementById('loginKey').value.trim().toUpperCase();
+            let databaseAkun = JSON.parse(localStorage.getItem('serverAkunVIP')) || [];
+            
+            let akunDitemukan = databaseAkun.find(acc => acc.username === userIn && acc.key === keyIn);
+
+            if (akunDitemukan) {
+                userSesiAktif = akunDitemukan;
+                
+                // Tes langsung pas login apakah sudah expired
+                if (!cekMasaAktifAkun()) return;
+
+                document.getElementById('halamanLogin').classList.add('hidden');
+                document.getElementById('containerKalkulator').classList.remove('hidden');
+                document.getElementById('pesanExpired').classList.add('hidden');
+                document.getElementById('pesanError').classList.add('hidden');
+                document.getElementById('userBadge').innerHTML = `<i class="fa-solid fa-crown text-amber-400 animate-pulse"></i> ${akunDitemukan.username}`;
+            } else {
+                document.getElementById('pesanError').classList.remove('hidden');
+                document.getElementById('pesanExpired').classList.add('hidden');
+            }
+        }
+
+        // Logika kalkulator normal...
+        function pindahTab(jenisTab) {
+            let tCalc = document.getElementById('tabCalc'), tConv = document.getElementById('tabConv');
+            let kCalc = document.getElementById('kontenKalkulator'), kConv = document.getElementById('kontenKonverter');
+            if (jenisTab === 'calc') {
+                tCalc.className = "text-emerald-400 border-b-2 border-emerald-400 pb-1 font-bold focus:outline-none cursor-pointer";
+                tConv.className = "text-slate-500 hover:text-slate-300 pb-1 focus:outline-none cursor-pointer";
+                kCalc.classList.remove('hidden'); kConv.classList.add('hidden');
+            } else {
+                tConv.className = "text-emerald-400 border-b-2 border-emerald-400 pb-1 font-bold focus:outline-none cursor-pointer";
+                tCalc.className = "text-slate-500 hover:text-slate-300 pb-1 focus:outline-none cursor-pointer";
+                kCalc.classList.add('hidden'); kConv.classList.remove('hidden');
+            }
+        }
+        function inputTombol(nilai) {
+            if (layar.innerText === '0' && !isNaN(nilai)) { layar.innerText = nilai; } 
+            else { layar.innerText += nilai; }
+            infoProses += nilai; proses.innerText = infoProses;
+        }
+        function hapusSemua() { layar.innerText = '0'; proses.innerText = ''; infoProses = ''; }
+        function hapusSatu() {
+            if (layar.innerText.length > 1) {
+                layar.innerText = layar.innerText.slice(0, -1); infoProses = infoProses.slice(0, -1); proses.innerText = infoProses;
+            } else { hapusSemua(); }
+        }
+        function hitungJawabanAsli() {
+            if (infoProses !== '') {
+                try {
+                    let hasil = new Function('return ' + infoProses)();
+                    layar.innerText = hasil; infoProses = hasil.toString();
+                } catch { layar.innerText = 'Error'; }
+            }
+        }
+        function bukaKonverterAsli(judul, rasio, u1, u2) {
+            document.getElementById('panelKonverter').classList.remove('hidden');
+            document.getElementById('judulKonverter').innerText = judul;
+            document.getElementById('unitSatu').innerText = u1; document.getElementById('unitDua').innerText = u2;
+            rasioAktif = rasio; document.getElementById('inputSatu').value = ''; document.getElementById('hasilKonversi').innerText = '0';
+        }
+        function prosesKonversi() {
+            let nilaiInput = parseFloat(document.getElementById('inputSatu').value);
+            if (!isNaN(nilaiInput)) {
+                let hasilHitungan = (nilaiInput * rasioAktif).toFixed(2);
+                if(hasilHitungan.endsWith('.00')) hasilHitungan = parseInt(hasilHitungan);
+                document.getElementById('hasilKonversi').innerText = hasilHitungan;
+            } else { document.getElementById('hasilKonversi').innerText = '0'; }
+        }
+    </script>
+</body>
+</html>
